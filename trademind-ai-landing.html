@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TradeMind AI - AI-Powered Trading Psychology Coach. Master your trading mind, not the market." />
+  <title>TradeMind AI — AI Trading Therapist</title>
+
+  <!-- ============================================================
+       FONTS
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+       TAILWIND PLAY CDN + inline config (so all utility classes work)
+       ============================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            background: 'var(--background)',
+            foreground: 'var(--foreground)',
+            card: 'var(--card)',
+            'card-foreground': 'var(--card-foreground)',
+            popover: 'var(--popover)',
+            'popover-foreground': 'var(--popover-foreground)',
+            primary: 'var(--primary)',
+            'primary-foreground': 'var(--primary-foreground)',
+            secondary: 'var(--secondary)',
+            'secondary-foreground': 'var(--secondary-foreground)',
+            muted: 'var(--muted)',
+            'muted-foreground': 'var(--muted-foreground)',
+            accent: 'var(--accent)',
+            'accent-foreground': 'var(--accent-foreground)',
+            destructive: 'var(--destructive)',
+            border: 'var(--border)',
+            input: 'var(--input)',
+            ring: 'var(--ring)',
+            gold: 'var(--gold)',
+            wine: 'var(--wine)',
+            'emerald-accent': 'var(--emerald-accent)',
+            royal: 'var(--royal)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            playfair: ['"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- ============================================================
+       LUCIDE ICONS (via CDN, replaced at runtime)
+       ============================================================ -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- ============================================================
+       DESIGN SYSTEM — ported verbatim from src/app/globals.css
+       ============================================================ -->
+  <style>
+    :root {
+      --radius: 0.75rem;
+
+      --background: oklch(0.985 0.002 280);
+      --foreground: oklch(0.15 0.01 280);
+
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.15 0.01 280);
+
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.15 0.01 280);
+
+      --primary: oklch(0.18 0.005 280);
+      --primary-foreground: oklch(0.985 0 0);
+
+      --secondary: oklch(0.96 0.004 280);
+      --secondary-foreground: oklch(0.2 0.01 280);
+
+      --muted: oklch(0.96 0.004 280);
+      --muted-foreground: oklch(0.5 0.01 280);
+
+      --accent: oklch(0.95 0.02 160);
+      --accent-foreground: oklch(0.2 0.05 160);
+
+      --destructive: oklch(0.55 0.2 25);
+
+      --border: oklch(0.9 0.005 280);
+      --input: oklch(0.9 0.005 280);
+      --ring: oklch(0.5 0.12 160);
+
+      --chart-1: oklch(0.45 0.15 350);
+      --chart-2: oklch(0.6 0.15 160);
+      --chart-3: oklch(0.5 0.18 260);
+      --chart-4: oklch(0.75 0.13 85);
+      --chart-5: oklch(0.55 0.05 280);
+
+      --sidebar: oklch(0.97 0.003 280);
+      --sidebar-foreground: oklch(0.15 0.01 280);
+      --sidebar-primary: oklch(0.18 0.005 280);
+      --sidebar-primary-foreground: oklch(0.985 0 0);
+      --sidebar-accent: oklch(0.95 0.02 160);
+      --sidebar-accent-foreground: oklch(0.2 0.05 160);
+      --sidebar-border: oklch(0.9 0.005 280);
+      --sidebar-ring: oklch(0.5 0.12 160);
+
+      --gold: #D4AF37;
+      --wine: #6B1126;
+      --emerald-accent: #10B981;
+      --royal: #2563EB;
+    }
+
+    html.dark {
+      --background: oklch(0.1 0.003 280);
+      --foreground: oklch(0.95 0.005 280);
+
+      --card: oklch(0.14 0.006 280);
+      --card-foreground: oklch(0.95 0.005 280);
+
+      --popover: oklch(0.14 0.006 280);
+      --popover-foreground: oklch(0.95 0.005 280);
+
+      --primary: oklch(0.85 0.12 85);
+      --primary-foreground: oklch(0.12 0.01 280);
+
+      --secondary: oklch(0.18 0.008 280);
+      --secondary-foreground: oklch(0.9 0.005 280);
+
+      --muted: oklch(0.18 0.008 280);
+      --muted-foreground: oklch(0.65 0.01 280);
+
+      --accent: oklch(0.22 0.03 160);
+      --accent-foreground: oklch(0.85 0.12 160);
+
+      --destructive: oklch(0.65 0.2 25);
+
+      --border: oklch(1 0 0 / 8%);
+      --input: oklch(1 0 0 / 10%);
+      --ring: oklch(0.75 0.12 85);
+
+      --chart-1: oklch(0.55 0.18 350);
+      --chart-2: oklch(0.7 0.15 160);
+      --chart-3: oklch(0.6 0.2 260);
+      --chart-4: oklch(0.8 0.13 85);
+      --chart-5: oklch(0.6 0.05 280);
+
+      --sidebar: oklch(0.12 0.005 280);
+      --sidebar-foreground: oklch(0.95 0.005 280);
+      --sidebar-primary: oklch(0.85 0.12 85);
+      --sidebar-primary-foreground: oklch(0.12 0.01 280);
+      --sidebar-accent: oklch(0.18 0.01 280);
+      --sidebar-accent-foreground: oklch(0.9 0.005 280);
+      --sidebar-border: oklch(1 0 0 / 8%);
+      --sidebar-ring: oklch(0.75 0.12 85);
+
+      --gold: #D4AF37;
+      --wine: #9B1B3A;
+      --emerald-accent: #10B981;
+      --royal: #3B82F6;
+    }
+
+    * { border-color: var(--border); outline-color: color-mix(in oklch, var(--ring) 50%, transparent); }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-feature-settings: "rlig" 1, "calt" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- GLASSMORPHISM ---------- */
+    .glass {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .dark .glass {
+      background: rgba(20, 20, 22, 0.6);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .dark .glass-strong {
+      background: rgba(14, 14, 16, 0.8);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ---------- GRADIENTS ---------- */
+    .gradient-gold { background: linear-gradient(135deg, #D4AF37 0%, #F5D67A 50%, #D4AF37 100%); }
+    .gradient-wine { background: linear-gradient(135deg, #4B1020 0%, #6B1126 50%, #8B1A38 100%); }
+    .gradient-emerald { background: linear-gradient(135deg, #059669 0%, #10B981 50%, #34D399 100%); }
+    .gradient-royal { background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 50%, #3B82F6 100%); }
+    .gradient-dark { background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 50%, #0A0A0A 100%); }
+
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #F5D67A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .text-gradient-emerald {
+      background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* ---------- SHADOWS ---------- */
+    .shadow-glow-gold { box-shadow: 0 0 24px -4px rgba(212, 175, 55, 0.4); }
+    .shadow-glow-emerald { box-shadow: 0 0 24px -4px rgba(16, 185, 129, 0.4); }
+    .shadow-premium { box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.12), 0 2px 8px -4px rgba(0, 0, 0, 0.08); }
+    .dark .shadow-premium { box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04); }
+
+    /* ---------- SCROLLBAR ---------- */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.5); }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+    .animate-shimmer { animation: shimmer 2s infinite linear; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent); background-size: 1000px 100%; }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(16, 185, 129, 0.5); }
+      50% { opacity: 0.8; box-shadow: 0 0 16px rgba(16, 185, 129, 0.8); }
+    }
+    .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+
+    @keyframes fade-in-slide-up {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fade-in-slide-up 0.5s ease-out both; }
+
+    /* ---------- BUTTON BASE (mimics shadcn/ui Button) ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      border-radius: calc(var(--radius) - 2px);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      outline: none;
+      border: 0;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+    .btn:disabled { pointer-events: none; opacity: 0.5; }
+    .btn-sm { height: 2.25rem; padding: 0 0.75rem; }
+    .btn-lg { height: 3rem; padding: 0 2rem; font-size: 1rem; }
+    .btn-default { background: var(--primary); color: var(--primary-foreground); }
+    .btn-default:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--foreground); }
+    .btn-outline:hover { background: var(--accent); color: var(--accent-foreground); }
+    .btn-ghost { background: transparent; color: var(--foreground); }
+    .btn-ghost:hover { background: var(--accent); color: var(--accent-foreground); }
+    .btn-icon { width: 2.25rem; height: 2.25rem; padding: 0; }
+
+    /* ---------- BADGE ---------- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 9999px;
+      padding: 0.125rem 0.625rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    /* ---------- CARD ---------- */
+    .card {
+      background: var(--card);
+      color: var(--card-foreground);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* ---------- UTILITY: border-border/40 etc. ---------- */
+    .border-border\/40 { border-color: color-mix(in oklch, var(--border) 40%, transparent) !important; }
+    .border-border\/60 { border-color: color-mix(in oklch, var(--border) 60%, transparent) !important; }
+    .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.4) !important; }
+
+    /* ---------- LANG SELECTOR ---------- */
+    .lang-popover {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      min-width: 10rem;
+      background: var(--popover);
+      color: var(--popover-foreground);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px -8px rgba(0,0,0,0.2);
+      padding: 0.25rem;
+      z-index: 60;
+    }
+    .lang-popover button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      border-radius: calc(var(--radius) - 4px);
+      background: transparent;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+    .lang-popover button:hover { background: var(--accent); }
+    .lang-popover button.active { background: var(--accent); color: var(--accent-foreground); font-weight: 600; }
+
+    /* Smooth anchor scrolling */
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 5rem; }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-background text-foreground">
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="sticky top-0 z-50 glass-strong" style="border-bottom: 1px solid color-mix(in oklch, var(--border) 40%, transparent);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div class="flex items-center gap-2">
+          <div class="h-9 w-9 rounded-xl gradient-gold flex items-center justify-center shadow-glow-gold">
+            <i data-lucide="brain" class="h-5 w-5" style="color:#000;"></i>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-bold text-base tracking-tight">TradeMind AI</span>
+            <span class="text-[10px] text-muted-foreground hidden sm:block">AI Trading Therapist</span>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="#features" class="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Features</a>
+          <a href="#how" class="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">How It Works</a>
+          <a href="#pricing" class="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <!-- Language selector -->
+          <div class="relative" id="langWrap">
+            <button id="langBtn" class="btn btn-ghost btn-sm btn-icon" aria-label="Language">
+              <i data-lucide="globe" class="h-4 w-4"></i>
+            </button>
+            <div id="langPop" class="lang-popover hidden">
+              <button data-lang="en" class="active"><span>🇬🇧</span> English</button>
+              <button data-lang="am"><span>🇪🇹</span> አማርኛ</button>
+              <button data-lang="zh"><span>🇨🇳</span> 中文</button>
+              <button data-lang="fr"><span>🇫🇷</span> Français</button>
+            </div>
+          </div>
+
+          <!-- Theme toggle -->
+          <button id="themeBtn" class="btn btn-ghost btn-sm btn-icon" aria-label="Toggle theme">
+            <i data-lucide="sun" class="h-4 w-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="h-4 w-4 block dark:hidden"></i>
+          </button>
+
+          <button class="btn btn-ghost btn-sm hidden sm:flex">Sign In</button>
+          <button class="btn btn-sm gradient-emerald text-white hover:opacity-90 shadow-glow-emerald">
+            Get Started
+            <i data-lucide="arrow-right" class="ml-1 h-4 w-4"></i>
+          </button>
+
+          <button id="mobileBtn" class="btn btn-ghost btn-sm btn-icon md:hidden" aria-label="Menu">
+            <i data-lucide="menu" class="h-5 w-5" id="mobileIconOpen"></i>
+            <i data-lucide="x" class="h-5 w-5 hidden" id="mobileIconClose"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <nav id="mobileMenu" class="md:hidden hidden py-4 flex flex-col gap-1" style="border-top: 1px solid color-mix(in oklch, var(--border) 40%, transparent);">
+        <a href="#features" class="px-3 py-2 text-sm font-medium hover:bg-accent rounded-lg">Features</a>
+        <a href="#how" class="px-3 py-2 text-sm font-medium hover:bg-accent rounded-lg">How It Works</a>
+        <a href="#pricing" class="px-3 py-2 text-sm font-medium hover:bg-accent rounded-lg">Pricing</a>
+        <button class="btn btn-ghost btn-sm justify-start">Sign In</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="relative overflow-hidden flex-1">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-0 -left-40 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl animate-float"></div>
+      <div class="absolute top-40 right-0 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl animate-float" style="animation-delay:1s;"></div>
+      <div class="absolute bottom-0 left-1/2 h-96 w-96 rounded-full bg-rose-500/10 blur-3xl animate-float" style="animation-delay:2s;"></div>
+    </div>
+
+    <div class="container relative mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-6 animate-in" style="border:1px solid color-mix(in oklch, var(--border) 60%, transparent);">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5 text-amber-500"></i>
+          <span class="text-xs font-medium">AI-Powered Trading Psychology Coach</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1]" style="font-family: 'Playfair Display', serif;">
+          Master Your Trading Mind
+          <br />
+          <span class="text-gradient-gold">Not the Market</span>
+        </h1>
+
+        <p class="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed">
+          TradeMind AI helps Forex, Crypto, and Stock traders improve emotional control, discipline, and consistency through AI-powered psychological coaching and structured journaling.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+          <button class="btn btn-lg gradient-emerald text-white hover:opacity-90 shadow-glow-emerald w-full sm:w-auto">
+            Start Your Journey
+            <i data-lucide="arrow-right" class="ml-2 h-4 w-4"></i>
+          </button>
+          <a href="#features" class="btn btn-lg btn-outline w-full sm:w-auto">Explore Features</a>
+        </div>
+
+        <div class="inline-flex items-center gap-2 text-xs text-muted-foreground">
+          <i data-lucide="shield" class="h-3.5 w-3.5 text-emerald-500"></i>
+          <span>Educational coaching only. No trading signals or financial advice.</span>
+        </div>
+      </div>
+
+      <!-- Hero preview card -->
+      <div class="mt-16 max-w-5xl mx-auto">
+        <div class="card glass-strong shadow-premium overflow-hidden" style="border-color: color-mix(in oklch, var(--border) 60%, transparent);">
+          <div class="grid sm:grid-cols-3 gap-0">
+            <div class="p-6" style="border-bottom: 1px solid color-mix(in oklch, var(--border) 40%, transparent);" style="border-right:0;">
+              <div class="sm:border-b-0 sm:border-r" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs text-muted-foreground font-medium uppercase tracking-wider">Trading Psychology Score</span>
+                  <i data-lucide="brain" class="h-4 w-4 text-emerald-500"></i>
+                </div>
+                <div class="flex items-end gap-2">
+                  <span class="text-4xl font-bold text-gradient-emerald">78</span>
+                  <span class="text-sm text-muted-foreground mb-1">/100</span>
+                </div>
+                <div class="mt-3 h-2 rounded-full bg-muted overflow-hidden">
+                  <div class="h-full gradient-emerald rounded-full" style="width: 78%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6" style="border-bottom: 1px solid color-mix(in oklch, var(--border) 40%, transparent);">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-muted-foreground font-medium uppercase tracking-wider">Trading Consistency Score</span>
+                <i data-lucide="target" class="h-4 w-4 text-amber-500"></i>
+              </div>
+              <div class="flex items-end gap-2">
+                <span class="text-4xl font-bold text-gradient-gold">85</span>
+                <span class="text-sm text-muted-foreground mb-1">/100</span>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-muted overflow-hidden">
+                <div class="h-full gradient-gold rounded-full" style="width: 85%;"></div>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-muted-foreground font-medium uppercase tracking-wider">Win Rate</span>
+                <i data-lucide="trending-up" class="h-4 w-4 text-rose-500"></i>
+              </div>
+              <div class="flex items-end gap-2">
+                <span class="text-4xl font-bold text-rose-500">64%</span>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-muted overflow-hidden">
+                <div class="h-full bg-rose-500 rounded-full" style="width: 64%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES
+       ============================================================ -->
+  <section id="features" class="py-20 sm:py-28" style="border-top: 1px solid color-mix(in oklch, var(--border) 40%, transparent);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Everything You Need to Trade with Discipline</h2>
+        <p class="text-muted-foreground text-lg">A complete psychology-focused platform that transforms how you approach trading</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 1: Smart Trading Journal -->
+        <div class="card p-6 glass hover:shadow-premium transition-all hover:-translate-y-1 duration-300 group" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+          <div class="h-12 w-12 rounded-xl bg-gradient-to-br from-rose-500/20 to-rose-600/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="book-open" class="h-6 w-6 text-rose-500"></i>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Smart Trading Journal</h3>
+          <p class="text-sm text-muted-foreground leading-relaxed">Record every trade with emotional context, risk metrics, and lessons learned. Track your psychological patterns over time.</p>
+        </div>
+
+        <!-- 2: AI Psychology Analysis -->
+        <div class="card p-6 glass hover:shadow-premium transition-all hover:-translate-y-1 duration-300 group" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+          <div class="h-12 w-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="brain" class="h-6 w-6 text-emerald-500"></i>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">AI Psychology Analysis</h3>
+          <p class="text-sm text-muted-foreground leading-relaxed">Get instant AI feedback on fear, greed, FOMO, revenge trading, and overtrading after every journal entry.</p>
+        </div>
+
+        <!-- 3: Analytics Dashboard -->
+        <div class="card p-6 glass hover:shadow-premium transition-all hover:-translate-y-1 duration-300 group" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+          <div class="h-12 w-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="line-chart" class="h-6 w-6 text-blue-500"></i>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Analytics Dashboard</h3>
+          <p class="text-sm text-muted-foreground leading-relaxed">Visualize your discipline score, emotional trends, win rate, and personal growth timeline.</p>
+        </div>
+
+        <!-- 4: AI Trading Therapist -->
+        <div class="card p-6 glass hover:shadow-premium transition-all hover:-translate-y-1 duration-300 group" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+          <div class="h-12 w-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-600/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="message-circle" class="h-6 w-6 text-amber-500"></i>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">AI Trading Therapist</h3>
+          <p class="text-sm text-muted-foreground leading-relaxed">Chat with your personal AI coach that remembers your history and provides context-aware guidance.</p>
+        </div>
+
+        <!-- 5: Long-Term AI Memory -->
+        <div class="card p-6 glass hover:shadow-premium transition-all hover:-translate-y-1 duration-300 group" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+          <div class="h-12 w-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-600/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="heart" class="h-6 w-6 text-purple-500"></i>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Long-Term AI Memory</h3>
+          <p class="text-sm text-muted-foreground leading-relaxed">Your AI coach remembers every journal entry, emotional pattern, and coaching session across months.</p>
+        </div>
+
+        <!-- 6: Progress & Achievements -->
+        <div class="card p-6 glass hover:shadow-premium transition-all hover:-translate-y-1 duration-300 group" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+          <div class="h-12 w-12 rounded-xl bg-gradient-to-br from-teal-500/20 to-teal-600/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="award" class="h-6 w-6 text-teal-500"></i>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Progress & Achievements</h3>
+          <p class="text-sm text-muted-foreground leading-relaxed">Earn badges, track streaks, and visualize your psychological development over time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+       ============================================================ -->
+  <section id="how" class="py-20 sm:py-28 bg-muted/30" style="border-top: 1px solid color-mix(in oklch, var(--border) 40%, transparent);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Your Path to Trading Mastery</h2>
+        <p class="text-muted-foreground text-lg">Three simple steps to transform your trading psychology</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="relative">
+          <div class="card p-8 glass h-full" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+            <div class="flex items-center justify-between mb-6">
+              <div class="h-14 w-14 rounded-2xl gradient-dark flex items-center justify-center">
+                <i data-lucide="book-open" class="h-6 w-6 text-amber-400"></i>
+              </div>
+              <span class="text-5xl font-bold opacity-30" style="font-family: 'Playfair Display', serif; color: var(--muted-foreground);">01</span>
+            </div>
+            <h3 class="font-semibold text-xl mb-3">Journal Your Trades</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Record each trade with emotional context — how you felt before and after, your reasoning, and risk decisions.</p>
+          </div>
+          <div class="hidden md:flex absolute top-1/2 -right-3 -translate-y-1/2 z-10">
+            <i data-lucide="arrow-right" class="h-6 w-6 opacity-50" style="color: var(--muted-foreground);"></i>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="card p-8 glass h-full" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+            <div class="flex items-center justify-between mb-6">
+              <div class="h-14 w-14 rounded-2xl gradient-dark flex items-center justify-center">
+                <i data-lucide="brain" class="h-6 w-6 text-amber-400"></i>
+              </div>
+              <span class="text-5xl font-bold opacity-30" style="font-family: 'Playfair Display', serif; color: var(--muted-foreground);">02</span>
+            </div>
+            <h3 class="font-semibold text-xl mb-3">Get AI Analysis</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Receive instant psychological feedback detecting emotional patterns, discipline gaps, and improvement areas.</p>
+          </div>
+          <div class="hidden md:flex absolute top-1/2 -right-3 -translate-y-1/2 z-10">
+            <i data-lucide="arrow-right" class="h-6 w-6 opacity-50" style="color: var(--muted-foreground);"></i>
+          </div>
+        </div>
+
+        <div>
+          <div class="card p-8 glass h-full" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+            <div class="flex items-center justify-between mb-6">
+              <div class="h-14 w-14 rounded-2xl gradient-dark flex items-center justify-center">
+                <i data-lucide="trending-up" class="h-6 w-6 text-amber-400"></i>
+              </div>
+              <span class="text-5xl font-bold opacity-30" style="font-family: 'Playfair Display', serif; color: var(--muted-foreground);">03</span>
+            </div>
+            <h3 class="font-semibold text-xl mb-3">Grow with Coaching</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Chat with your AI therapist, track progress, and build sustainable trading habits over time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRICING
+       ============================================================ -->
+  <section id="pricing" class="py-20 sm:py-28" style="border-top: 1px solid color-mix(in oklch, var(--border) 40%, transparent);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Simple, Transparent Pricing</h2>
+        <p class="text-muted-foreground text-lg">Start free. Upgrade when you're ready to go deeper.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <!-- Free -->
+        <div class="card p-8 relative flex flex-col glass" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+          <div class="mb-6">
+            <h3 class="font-semibold text-lg mb-1">Free</h3>
+            <p class="text-sm text-muted-foreground">Perfect for getting started</p>
+          </div>
+          <div class="mb-6">
+            <span class="text-4xl font-bold">$0</span>
+            <span class="text-sm text-muted-foreground">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 flex-1">
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Up to 10 journal entries / month</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Basic AI analysis</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Dashboard analytics</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">1 language</span></li>
+          </ul>
+          <button class="btn btn-outline w-full">Get Started</button>
+        </div>
+
+        <!-- Pro (popular) -->
+        <div class="card p-8 relative flex flex-col glass-strong shadow-glow-emerald md:scale-105 border-emerald-500/40">
+          <span class="badge absolute -top-3 left-1/2 -translate-x-1/2 gradient-emerald text-white border-0">Most Popular</span>
+          <div class="mb-6">
+            <h3 class="font-semibold text-lg mb-1">Pro</h3>
+            <p class="text-sm text-muted-foreground">For serious traders building discipline</p>
+          </div>
+          <div class="mb-6">
+            <span class="text-4xl font-bold">$19</span>
+            <span class="text-sm text-muted-foreground">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 flex-1">
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Unlimited journal entries</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Advanced AI psychology analysis</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">AI Coach with long-term memory</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">All 4 languages</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Progress reports</span></li>
+          </ul>
+          <button class="btn btn-default w-full gradient-emerald text-white hover:opacity-90">Get Started</button>
+        </div>
+
+        <!-- Premium -->
+        <div class="card p-8 relative flex flex-col glass" style="border-color: color-mix(in oklch, var(--border) 40%, transparent);">
+          <div class="mb-6">
+            <h3 class="font-semibold text-lg mb-1">Premium</h3>
+            <p class="text-sm text-muted-foreground">Full access to all premium features</p>
+          </div>
+          <div class="mb-6">
+            <span class="text-4xl font-bold">$49</span>
+            <span class="text-sm text-muted-foreground">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 flex-1">
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Everything in Pro</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Priority AI coaching</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Screenshot analysis (coming soon)</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Weekly &amp; monthly reports</span></li>
+            <li class="flex items-start gap-2 text-sm"><i data-lucide="check" class="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><span class="text-muted-foreground">Advanced achievement system</span></li>
+          </ul>
+          <button class="btn btn-outline w-full">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SAFETY BANNER
+       ============================================================ -->
+  <section class="py-12 bg-muted/30" style="border-top: 1px solid color-mix(in oklch, var(--border) 40%, transparent);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+        <div class="h-12 w-12 rounded-full gradient-emerald flex items-center justify-center flex-shrink-0">
+          <i data-lucide="lock" class="h-6 w-6 text-white"></i>
+        </div>
+        <p class="text-sm text-muted-foreground leading-relaxed">TradeMind AI is an educational psychology platform. We do not provide trading signals, financial advice, or investment recommendations. All coaching content is for self-reflection and personal development purposes only.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="py-10 mt-auto" style="border-top: 1px solid color-mix(in oklch, var(--border) 40%, transparent);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <div class="h-7 w-7 rounded-lg gradient-gold flex items-center justify-center">
+            <i data-lucide="brain" class="h-4 w-4" style="color:#000;"></i>
+          </div>
+          <span class="font-semibold text-sm">TradeMind AI</span>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-muted-foreground">
+          <a href="#" class="hover:text-foreground transition-colors">Privacy</a>
+          <a href="#" class="hover:text-foreground transition-colors">Terms</a>
+          <a href="#" class="hover:text-foreground transition-colors">Contact</a>
+        </div>
+        <p class="text-xs text-muted-foreground">© <span id="year"></span> TradeMind AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPT — minimal client-side behavior
+       (theme toggle, mobile menu, language selector, lucide init)
+       ============================================================ -->
+  <script>
+    // Init Lucide icons
+    function refreshIcons() {
+      if (window.lucide && lucide.createIcons) lucide.createIcons();
+    }
+    refreshIcons();
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Theme toggle ----------
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      refreshIcons();
+    });
+
+    // ---------- Mobile menu ----------
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('mobileIconOpen');
+    const iconClose = document.getElementById('mobileIconClose');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }));
+
+    // ---------- Language selector ----------
+    const langBtn = document.getElementById('langBtn');
+    const langPop = document.getElementById('langPop');
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langPop.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('langWrap').contains(e.target)) {
+        langPop.classList.add('hidden');
+      }
+    });
+    langPop.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        langPop.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        langPop.classList.add('hidden');
+        // Language selection is decorative — content stays in English
+        // to match the original site's default.
+      });
+    });
+  </script>
+</body>
+</html>
